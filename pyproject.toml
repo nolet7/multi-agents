@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sre-copilot-mcp-platform"
+version = "0.1.0"
+description = "Enterprise SRE Copilot multi-agent MCP platform"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "httpx==0.28.1",
+  "pydantic-settings==2.7.1",
+  "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest==8.3.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+  ".",
+  "mcp-gateway",
+]
+
+[tool.setuptools]
+py-modules = []
