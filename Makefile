@@ -9,7 +9,7 @@ down:
 	docker compose down -v
 
 test:
-	pytest -q tests
+	python -m pytest -q
 
 lint:
 	python -m compileall apps agents mcp-gateway mcp-servers tests
