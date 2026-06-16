@@ -1,0 +1,17 @@
+roles:
+  viewer:
+    allow:
+      - read_only
+  on_call_engineer:
+    allow:
+      - read_only
+      - controlled_write
+    approval_required:
+      - production_impacting
+  sre_lead:
+    allow:
+      - read_only
+      - controlled_write
+      - production_impacting
+    approval_required:
+      - production_impacting

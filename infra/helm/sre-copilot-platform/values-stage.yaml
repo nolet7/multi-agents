@@ -1,0 +1,14 @@
+global:
+  environment: stage
+ingress:
+  enabled: true
+  host: sre-copilot-stage.example.com
+services:
+  copilotUi:
+    replicas: 2
+  apiGateway:
+    replicas: 2
+  orchestrator:
+    replicas: 2
+  mcpGateway:
+    replicas: 2

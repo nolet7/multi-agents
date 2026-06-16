@@ -1,0 +1,104 @@
+services:
+  api-gateway:
+    build: ./apps/api-gateway
+    env_file: .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - orchestrator
+      - mcp-gateway
+
+  orchestrator:
+    build: ./agents/orchestrator
+    env_file: .env
+    ports:
+      - "8095:8095"
+    depends_on:
+      - mcp-gateway
+
+  mcp-gateway:
+    build: ./mcp-gateway
+    env_file: .env
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./mcp-gateway/policies:/app/policies:ro
+      - ./mcp-gateway/registry.yaml:/app/registry.yaml:ro
+
+  checkout-service:
+    build: ./apps/checkout-service
+    env_file: .env
+    ports:
+      - "8010:8010"
+
+  copilot-ui:
+    build: ./apps/copilot-ui
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
+  sentry-mcp:
+    build: ./mcp-servers/sentry-mcp
+    ports:
+      - "8110:8110"
+
+  github-mcp:
+    build: ./mcp-servers/github-mcp
+    ports:
+      - "8111:8111"
+
+  kubernetes-mcp:
+    build: ./mcp-servers/kubernetes-mcp
+    ports:
+      - "8112:8112"
+
+  argocd-mcp:
+    build: ./mcp-servers/argocd-mcp
+    ports:
+      - "8113:8113"
+
+  servicenow-mcp:
+    build: ./mcp-servers/servicenow-mcp
+    ports:
+      - "8114:8114"
+
+  prometheus-mcp:
+    build: ./mcp-servers/prometheus-mcp
+    ports:
+      - "8115:8115"
+
+  grafana-mcp:
+    build: ./mcp-servers/grafana-mcp
+    ports:
+      - "8116:8116"
+
+  loki-mcp:
+    build: ./mcp-servers/loki-mcp
+    ports:
+      - "8117:8117"
+
+  datadog-mcp:
+    build: ./mcp-servers/datadog-mcp
+    ports:
+      - "8118:8118"
+
+  dynatrace-mcp:
+    build: ./mcp-servers/dynatrace-mcp
+    ports:
+      - "8119:8119"
+
+  postgres:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_USER: sre
+      POSTGRES_PASSWORD: sre
+      POSTGRES_DB: sre_copilot
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

@@ -1,0 +1,9 @@
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f6f8fb; color: #102033; }
+.page { max-width: 1180px; margin: 0 auto; padding: 28px; }
+.hero { background: linear-gradient(135deg, #06124f, #124bd6); color: white; border-radius: 18px; padding: 28px; margin-bottom: 18px; }
+.panel { background: white; border: 1px solid #d8e1f0; border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+textarea { width: 100%; min-height: 90px; padding: 12px; border: 1px solid #d8e1f0; border-radius: 12px; }
+button { margin-top: 12px; padding: 12px 18px; border: none; border-radius: 10px; background: #124bd6; color: white; font-weight: 700; cursor: pointer; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.card { border: 1px solid #d8e1f0; border-radius: 14px; padding: 14px; background: #fbfdff; }
+pre { overflow-x: auto; background: #08111f; color: #d7e6ff; padding: 12px; border-radius: 10px; }

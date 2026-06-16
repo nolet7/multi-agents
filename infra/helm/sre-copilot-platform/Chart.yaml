@@ -1,0 +1,12 @@
+apiVersion: v2
+name: sre-copilot-platform
+description: Enterprise SRE Copilot Multi-Agent MCP Platform
+type: application
+version: 0.2.0
+appVersion: "0.2.0"
+keywords:
+  - sre
+  - mcp
+  - ai
+  - gitops
+  - observability

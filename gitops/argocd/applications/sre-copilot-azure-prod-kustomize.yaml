@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sre-copilot-azure-prod-kustomize
+  namespace: argocd
+spec:
+  project: sre-copilot
+  source:
+    repoURL: https://github.com/example-org/sre-copilot-mcp-platform.git
+    targetRevision: main
+    path: infra/kustomize/overlays/azure-prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sre-copilot-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      prune: false
+      selfHeal: true

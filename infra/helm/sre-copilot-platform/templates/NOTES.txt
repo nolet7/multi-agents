@@ -1,0 +1,14 @@
+SRE Copilot has been deployed.
+
+UI service:
+  {{ .Release.Name }}-copilot-ui
+
+API Gateway:
+  {{ .Release.Name }}-api-gateway
+
+MCP Gateway:
+  {{ .Release.Name }}-mcp-gateway
+
+To test locally:
+  kubectl port-forward svc/{{ .Release.Name }}-api-gateway 8080:8080
+  kubectl port-forward svc/{{ .Release.Name }}-copilot-ui 3000:3000

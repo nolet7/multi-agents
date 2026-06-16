@@ -1,0 +1,10 @@
+[project]
+name = "sre-copilot-api-gateway"
+version = "0.1.0"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "httpx==0.28.1",
+  "pydantic-settings==2.7.1"
+]
+requires-python = ">=3.11"

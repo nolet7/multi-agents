@@ -1,0 +1,24 @@
+name: GitOps Promotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to promote
+        required: true
+        default: stage
+        type: choice
+        options:
+          - dev
+          - stage
+          - prod
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate target environment
+        run: test -f infra/helm/sre-copilot-platform/values-${{ inputs.environment }}.yaml
+      - name: Show GitOps application
+        run: ls gitops/argocd/applications/sre-copilot-${{ inputs.environment }}-helm.yaml

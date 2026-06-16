@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sre-copilot-prod
+resources:
+  - ../../base
+
+helmCharts:
+  - name: sre-copilot-platform
+    releaseName: sre-copilot
+    namespace: sre-copilot-prod
+    repo: file://../../../helm
+    valuesFile: ../../../helm/sre-copilot-platform/values-azure-prod.yaml
+
+patches:
+  - target:
+      kind: Namespace
+      name: sre-copilot
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: sre-copilot-prod
+
+configMapGenerator:
+  - name: azure-environment-overrides
+    namespace: sre-copilot-prod
+    behavior: create
+    literals:
+      - CLOUD_PROVIDER=azure
+      - ENVIRONMENT=prod
+      - INGRESS_HOST=sre-copilot.example.com
+      - KEYVAULT_NAME=kv-sre-copilot-prod-001
+      - ACR_NAME=acrsrecopilotprod001
+
+generatorOptions:
+  disableNameSuffixHash: true

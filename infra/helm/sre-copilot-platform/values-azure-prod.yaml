@@ -1,0 +1,65 @@
+global:
+  environment: prod
+  imageRegistry: "acrsrecopilotprod001.azurecr.io/"
+  imagePullPolicy: IfNotPresent
+
+config:
+  logLevel: info
+  oidcIssuerUrl: "https://login.microsoftonline.com/<TENANT_ID>/v2.0"
+  oidcClientId: "<ENTRA_APP_CLIENT_ID>"
+  prometheusUrl: "http://prometheus-operated.observability.svc.cluster.local:9090"
+  grafanaUrl: "https://grafana.azure.example.com"
+  lokiUrl: "http://loki.observability.svc.cluster.local:3100"
+  sentryOrg: "enterprise-retail"
+  sentryProject: "checkout-api"
+  githubOrg: "enterprise-retail"
+  githubRepo: "checkout-api"
+  servicenowInstance: "https://enterprise.service-now.com"
+
+ingress:
+  enabled: true
+  className: azure/application-gateway
+  host: sre-copilot.example.com
+  tlsSecretName: sre-copilot-tls
+
+networkPolicy:
+  enabled: true
+
+serviceMonitor:
+  enabled: true
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+services:
+  copilotUi:
+    replicas: 3
+  apiGateway:
+    replicas: 3
+  orchestrator:
+    replicas: 3
+  mcpGateway:
+    replicas: 3
+  checkoutService:
+    replicas: 3
+  sentryMcp:
+    replicas: 2
+  githubMcp:
+    replicas: 2
+  kubernetesMcp:
+    replicas: 2
+  argocdMcp:
+    replicas: 2
+  servicenowMcp:
+    replicas: 2
+  prometheusMcp:
+    replicas: 2
+  grafanaMcp:
+    replicas: 2
+  lokiMcp:
+    replicas: 2
+  datadogMcp:
+    replicas: 2
+  dynatraceMcp:
+    replicas: 2

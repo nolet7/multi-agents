@@ -1,0 +1,19 @@
+{
+  "incident_id": "INC-CHKOUT-500-0001",
+  "service": "checkout-api",
+  "symptom": "HTTP 500 spike after deployment",
+  "sources": [
+    "sentry",
+    "github",
+    "kubernetes",
+    "argocd",
+    "prometheus",
+    "servicenow"
+  ],
+  "approval_required_for": [
+    "argocd_rollback_app",
+    "k8s_restart_deployment",
+    "k8s_scale_deployment",
+    "servicenow_close_incident"
+  ]
+}

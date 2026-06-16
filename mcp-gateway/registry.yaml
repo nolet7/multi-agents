@@ -1,0 +1,40 @@
+tools:
+  - name: sentry_get_issue
+    server: sentry-mcp
+    risk_class: read_only
+  - name: sentry_get_stacktrace
+    server: sentry-mcp
+    risk_class: read_only
+  - name: sentry_get_release
+    server: sentry-mcp
+    risk_class: read_only
+  - name: github_get_file_at_line
+    server: github-mcp
+    risk_class: read_only
+  - name: github_get_blame
+    server: github-mcp
+    risk_class: read_only
+  - name: github_compare_commits
+    server: github-mcp
+    risk_class: read_only
+  - name: k8s_get_pod_health
+    server: kubernetes-mcp
+    risk_class: read_only
+  - name: argocd_get_app_status
+    server: argocd-mcp
+    risk_class: read_only
+  - name: argocd_rollback_app
+    server: argocd-mcp
+    risk_class: production_impacting
+  - name: prom_query_range
+    server: prometheus-mcp
+    risk_class: read_only
+  - name: servicenow_get_incident
+    server: servicenow-mcp
+    risk_class: read_only
+  - name: servicenow_update_work_notes
+    server: servicenow-mcp
+    risk_class: controlled_write
+  - name: servicenow_close_incident
+    server: servicenow-mcp
+    risk_class: production_impacting

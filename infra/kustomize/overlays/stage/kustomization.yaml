@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sre-copilot-stage
+resources:
+  - ../../base
+
+helmCharts:
+  - name: sre-copilot-platform
+    releaseName: sre-copilot
+    namespace: sre-copilot-stage
+    repo: file://../../../helm
+    valuesFile: ../../../helm/sre-copilot-platform/values-stage.yaml
+
+patches:
+  - target:
+      kind: Namespace
+      name: sre-copilot
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: sre-copilot-stage
+
+configMapGenerator:
+  - name: environment-overrides
+    namespace: sre-copilot-stage
+    behavior: create
+    literals:
+      - ENVIRONMENT=stage
+      - INGRESS_HOST=sre-copilot-stage.example.com
+
+generatorOptions:
+  disableNameSuffixHash: true

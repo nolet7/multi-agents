@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sre-copilot-root
+  namespace: argocd
+spec:
+  project: sre-copilot
+  source:
+    repoURL: https://github.com/example-org/sre-copilot-mcp-platform.git
+    targetRevision: main
+    path: gitops/argocd/applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

@@ -1,0 +1,6 @@
+location            = "eastus"
+environment         = "prod"
+project             = "sre-copilot"
+resource_group_name = "rg-sre-copilot-prod"
+acr_name            = "acrsrecopilotprod001"
+key_vault_name      = "kv-sre-copilot-prod-001"

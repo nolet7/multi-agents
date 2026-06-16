@@ -1,0 +1,13 @@
+global:
+  environment: dev
+ingress:
+  enabled: false
+services:
+  copilotUi:
+    replicas: 1
+  apiGateway:
+    replicas: 1
+  orchestrator:
+    replicas: 1
+  mcpGateway:
+    replicas: 1

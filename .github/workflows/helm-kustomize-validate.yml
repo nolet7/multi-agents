@@ -1,0 +1,20 @@
+name: Helm and Kustomize Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: azure/setup-kubectl@v4
+      - name: Helm lint
+        run: helm lint infra/helm/sre-copilot-platform
+      - name: Helm template prod
+        run: helm template sre-copilot infra/helm/sre-copilot-platform -f infra/helm/sre-copilot-platform/values-prod.yaml
+      - name: Kustomize base render
+        run: kubectl kustomize infra/kustomize/base

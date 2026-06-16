@@ -1,0 +1,16 @@
+name: Release Gates
+
+on:
+  pull_request:
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate MCP policies
+        run: ./scripts/validate-release-gates.sh
+      - name: Validate approval-required actions
+        run: |
+          grep -R "argocd_rollback_app" mcp-gateway/registry.yaml
+          grep -R "production_impacting" mcp-gateway/registry.yaml

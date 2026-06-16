@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: sre-copilot
+  namespace: argocd
+spec:
+  description: SRE Copilot platform project
+  sourceRepos:
+    - '*'
+  destinations:
+    - namespace: 'sre-copilot-*'
+      server: https://kubernetes.default.svc
+    - namespace: sre-copilot
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
